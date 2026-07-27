@@ -1,0 +1,35 @@
+[project]
+name = "eyeball-gui"
+version = "0.1.0"
+description = "A local drag-and-drop interface for the Eyeball Copilot plugin"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.116.0,<1",
+    "pillow>=11.3.0,<12",
+    "playwright>=1.54.0,<2",
+    "pymupdf>=1.26.0,<2",
+    "python-docx>=1.2.0,<2",
+    "python-multipart>=0.0.20,<1",
+    "uvicorn[standard]>=0.35.0,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0,<1",
+    "pytest>=8.4.0,<9",
+]
+
+[project.scripts]
+eyeball-gui = "app:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

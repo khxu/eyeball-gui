@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Analyze documents with Eyeball and verify every claim against highlighted source evidence."
+    />
+    <title>Eyeball — See the receipts</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Eyeball home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>EYEBALL</span>
+        </a>
+        <div class="system-state" id="system-state">
+          <span class="state-dot"></span>
+          <span>Checking setup</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">DOCUMENT ANALYSIS · WITH PROOF</p>
+          <h1>Don’t take the AI’s<br /><em>word for it.</em></h1>
+          <p class="hero-copy">
+            Get a clear analysis with highlighted screenshots from the source
+            beside every claim. See the receipts without hunting through pages.
+          </p>
+        </section>
+
+        <section class="workspace" aria-labelledby="workspace-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="step-label">01 / SOURCE</p>
+              <h2 id="workspace-title">What should we eyeball?</h2>
+            </div>
+            <span class="privacy-note">Runs locally through Copilot CLI</span>
+          </div>
+
+          <form id="analysis-form">
+            <input
+              id="document-input"
+              name="document"
+              type="file"
+              accept=".pdf,.doc,.docx,.rtf"
+              hidden
+            />
+            <button class="drop-zone" id="drop-zone" type="button">
+              <span class="file-glyph" aria-hidden="true">
+                <span class="file-fold"></span>
+                <span class="file-line line-one"></span>
+                <span class="file-line line-two"></span>
+              </span>
+              <span class="drop-title">Drop your document here</span>
+              <span class="drop-detail">or click to browse · PDF, DOCX, DOC, RTF · up to 50 MB</span>
+            </button>
+
+            <div class="selected-file" id="selected-file" hidden>
+              <div class="selected-icon" id="selected-type">PDF</div>
+              <div class="selected-copy">
+                <strong id="selected-name"></strong>
+                <span id="selected-size"></span>
+              </div>
+              <button type="button" class="remove-file" id="remove-file" aria-label="Remove selected file">
+                ×
+              </button>
+            </div>
+
+            <label class="prompt-field">
+              <span class="step-label">02 / FOCUS</span>
+              <span class="field-title">What do you want to know?</span>
+              <textarea
+                id="instructions"
+                name="instructions"
+                maxlength="4000"
+                rows="4"
+                placeholder="e.g. Analyze the indemnification and liability provisions, and flag anything unusual…"
+              ></textarea>
+            </label>
+
+            <div class="form-footer">
+              <p>Every factual claim will include highlighted source evidence.</p>
+              <button class="submit-button" id="submit-button" type="submit" disabled>
+                <span>Eyeball it</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+
+          <section class="progress-panel" id="progress-panel" hidden aria-live="polite">
+            <div class="scan-visual">
+              <span class="scan-eye"><span></span></span>
+              <span class="scan-line"></span>
+            </div>
+            <p class="step-label" id="progress-label">ANALYZING</p>
+            <h2 id="progress-title">Reading every page…</h2>
+            <p id="progress-detail">Copilot is finding the source language behind each claim.</p>
+            <div class="progress-stats">
+              <div>
+                <span>PAGE</span>
+                <strong id="page-progress">Preparing</strong>
+              </div>
+              <div>
+                <span>ELAPSED</span>
+                <strong id="elapsed-time">0:00</strong>
+              </div>
+              <div>
+                <span>PROGRESS</span>
+                <strong id="percent-progress">5%</strong>
+              </div>
+            </div>
+            <div class="progress-track detailed"><span id="progress-fill"></span></div>
+            <div class="heartbeat">
+              <span class="heartbeat-dot" aria-hidden="true"></span>
+              <span id="heartbeat-text">Process started · waiting for activity</span>
+            </div>
+            <ol class="activity-feed" id="activity-feed" aria-label="Analysis activity"></ol>
+          </section>
+
+          <section class="result-panel" id="result-panel" hidden aria-live="polite">
+            <span class="result-check" aria-hidden="true">✓</span>
+            <p class="step-label">ANALYSIS COMPLETE</p>
+            <h2>Your receipts are ready.</h2>
+            <p id="result-detail">Open the Word report to review each claim against its highlighted source.</p>
+            <div class="result-actions">
+              <a class="submit-button" id="download-link" href="#">
+                <span>Download report</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button class="text-button" id="start-over" type="button">Eyeball another</button>
+            </div>
+          </section>
+
+          <section class="error-panel" id="error-panel" hidden role="alert">
+            <p class="step-label">SOMETHING WENT WRONG</p>
+            <h2 id="error-title">We couldn’t finish this analysis.</h2>
+            <p id="error-detail"></p>
+            <button class="text-button" id="try-again" type="button">Try again</button>
+          </section>
+        </section>
+
+        <section class="how-it-works">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <ol>
+            <li><span>01</span><strong>Read</strong><p>Extracts the full text and maps the real page structure.</p></li>
+            <li><span>02</span><strong>Analyze</strong><p>Answers your question with exact, verbatim citations.</p></li>
+            <li><span>03</span><strong>Verify</strong><p>Places highlighted source screenshots beside every claim.</p></li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <span>EYEBALL</span>
+        <p>Built on the open-source Eyeball skill by dvelton.</p>
+      </footer>
+    </div>
+  </body>
+</html>
