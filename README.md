@@ -26,4 +26,8 @@ PDF text-layer mismatches are repaired against exact extracted lines before rend
 
 ## Upstream plugin
 
-The upstream Eyeball plugin is vendored under `vendor/eyeball` at its current MIT-licensed version. Its license is included at `vendor/eyeball/LICENSE`.
+The Eyeball skill was created by **[dvelton](https://github.com/dvelton)**. This GUI builds on and vendors the [original Eyeball project](https://github.com/dvelton/eyeball) under `vendor/eyeball`.
+
+## License
+
+Eyeball GUI is available under the [MIT License](LICENSE). The vendored Eyeball skill remains copyright dvelton and is distributed under its original [MIT License](vendor/eyeball/LICENSE).
